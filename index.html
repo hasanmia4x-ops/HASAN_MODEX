@@ -14,17 +14,19 @@ body{
   align-items:center;
   background: linear-gradient(135deg,#ff5fa2,#ff7eb3);
   font-family: Arial, sans-serif;
+  overflow:hidden;
 }
 
+/* CARD */
 .card{
+  position:relative;
   width:320px;
   background:#fff;
   border-radius:22px;
-  padding:30px 25px 25px;
+  padding:40px 25px 25px;
   text-align:center;
-  box-shadow:0 20px 40px rgba(0,0,0,0.25);
-  animation: pop 0.5s ease;
-  position:relative;
+  box-shadow:0 25px 50px rgba(0,0,0,0.25);
+  animation: pop 0.6s ease;
 }
 
 @keyframes pop{
@@ -32,68 +34,72 @@ body{
   to{transform:scale(1);opacity:1}
 }
 
-/* 🔴 TOP CIRCLE (FIXED + ANIMATED) */
-.logo{
-  width:48px;
-  height:48px;
-  background:linear-gradient(135deg,#ff5fa2,#ff7eb3);
+/* TOP HALF CIRCLE */
+.top-circle{
+  position:absolute;
+  top:-30px;
+  left:50%;
+  transform:translateX(-50%);
+  width:60px;
+  height:60px;
+  background:#ff5fa2;
   border-radius:50%;
-  margin:-55px auto 15px;   /* 🔥 FULL CIRCLE VISIBLE */
-  animation:pulse 2s infinite, spin 6s linear infinite;
+  animation: bounce 2s infinite ease-in-out;
 }
 
-@keyframes pulse{
-  0%{box-shadow:0 0 0 0 rgba(255,95,162,0.6)}
-  70%{box-shadow:0 0 0 15px rgba(255,95,162,0)}
-  100%{box-shadow:0 0 0 0 rgba(255,95,162,0)}
+@keyframes bounce{
+  0%,100%{transform:translate(-50%,0)}
+  50%{transform:translate(-50%,-8px)}
 }
 
-@keyframes spin{
-  100%{transform:rotate(360deg)}
-}
-
+/* TITLE */
 h2{
   color:#ff5fa2;
   margin-bottom:15px;
 }
 
+/* INPUT */
 input{
   width:100%;
   padding:12px;
-  border-radius:10px;
+  border-radius:12px;
   border:2px solid #ffd1e1;
   outline:none;
   font-size:14px;
 }
 
+/* BUTTON */
 button{
   width:100%;
   margin-top:15px;
   padding:14px;
   border:none;
-  border-radius:12px;
+  border-radius:14px;
   background:linear-gradient(135deg,#ff5fa2,#ff7eb3);
   color:white;
   font-size:16px;
   cursor:pointer;
 }
 
-button:hover{
-  opacity:0.9;
-}
+button:hover{opacity:0.9}
 
-/* 🔄 LOADER */
+/* LOADER */
 .loader{
   display:none;
   margin:18px auto 0;
-  width:36px;
-  height:36px;
+  width:38px;
+  height:38px;
   border:4px solid #ffd1e1;
   border-top:4px solid #ff5fa2;
   border-radius:50%;
   animation: spin 1s linear infinite;
 }
 
+@keyframes spin{
+  100%{transform:rotate(360deg)}
+}
+
+/* FOOTER */
 .footer{
   margin-top:18px;
   font-size:13px;
@@ -109,7 +115,7 @@ button:hover{
 <body>
 
 <div class="card">
-  <div class="logo"></div>
+  <div class="top-circle"></div>
 
   <h2>YouTube Downloader</h2>
 
@@ -125,7 +131,7 @@ button:hover{
 </div>
 
 <script>
-async function download(){
+function download(){
   let yt = document.getElementById("link").value.trim();
   if(!yt){
     alert("Please paste YouTube link");
@@ -135,24 +141,14 @@ async function download(){
   document.getElementById("loader").style.display="block";
 
   let api =
-   "https://apex.spacebilla01.workers.dev/yt?url="
-   + encodeURIComponent(yt)
-   + "&format=mp4";
+    "https://apex.spacebilla01.workers.dev/yt?url="
+    + encodeURIComponent(yt)
+    + "&format=mp4";
 
-  try{
-    let res = await fetch(api);
-    let data = await res.json();
-
-    if(data && data.data && data.data.url){
-      window.open(data.data.url,"_blank"); // ✅ DIRECT DOWNLOAD
-    }else{
-      alert("Failed to get video");
-    }
-  }catch(e){
-    alert("Server error");
-  }
-
-  document.getElementById("loader").style.display="none";
+  // ✅ DIRECT OPEN (NO FETCH, NO CORS ERROR)
+  setTimeout(()=>{
+    window.location.href = api;
+  },1200);
 }
 </script>
 
