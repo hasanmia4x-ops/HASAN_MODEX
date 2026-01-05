@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YouTube Downloader</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ff5fa2,#ff7eb3);
+  font-family: Arial, sans-serif;
+}
+
+.card{
+  width:320px;
+  background:#fff;
+  border-radius:22px;
+  padding:30px 25px 25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  animation: pop 0.5s ease;
+  position:relative;
+}
+
+@keyframes pop{
+  from{transform:scale(0.85);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* 🔴 TOP CIRCLE (FIXED + ANIMATED) */
+.logo{
+  width:48px;
+  height:48px;
+  background:linear-gradient(135deg,#ff5fa2,#ff7eb3);
+  border-radius:50%;
+  margin:-55px auto 15px;   /* 🔥 FULL CIRCLE VISIBLE */
+  animation:pulse 2s infinite, spin 6s linear infinite;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,95,162,0.6)}
+  70%{box-shadow:0 0 0 15px rgba(255,95,162,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,95,162,0)}
+}
+
+@keyframes spin{
+  100%{transform:rotate(360deg)}
+}
+
+h2{
+  color:#ff5fa2;
+  margin-bottom:15px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:2px solid #ffd1e1;
+  outline:none;
+  font-size:14px;
+}
+
+button{
+  width:100%;
+  margin-top:15px;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#ff5fa2,#ff7eb3);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+/* 🔄 LOADER */
+.loader{
+  display:none;
+  margin:18px auto 0;
+  width:36px;
+  height:36px;
+  border:4px solid #ffd1e1;
+  border-top:4px solid #ff5fa2;
+  border-radius:50%;
+  animation: spin 1s linear infinite;
+}
+
+.footer{
+  margin-top:18px;
+  font-size:13px;
+  color:#999;
+}
+.footer span{
+  color:#ff5fa2;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="logo"></div>
+
+  <h2>YouTube Downloader</h2>
+
+  <input id="link" placeholder="Paste YouTube link here">
+
+  <button onclick="download()">Download Video</button>
+
+  <div class="loader" id="loader"></div>
+
+  <div class="footer">
+    Powered by <span>Hasan</span> ❤️
+  </div>
+</div>
+
+<script>
+async function download(){
+  let yt = document.getElementById("link").value.trim();
+  if(!yt){
+    alert("Please paste YouTube link");
+    return;
+  }
+
+  document.getElementById("loader").style.display="block";
+
+  let api =
+   "https://apex.spacebilla01.workers.dev/yt?url="
+   + encodeURIComponent(yt)
+   + "&format=mp4";
+
+  try{
+    let res = await fetch(api);
+    let data = await res.json();
+
+    if(data && data.data && data.data.url){
+      window.open(data.data.url,"_blank"); // ✅ DIRECT DOWNLOAD
+    }else{
+      alert("Failed to get video");
+    }
+  }catch(e){
+    alert("Server error");
+  }
+
+  document.getElementById("loader").style.display="none";
+}
+</script>
+
+</body>
+</html>
